@@ -15,6 +15,22 @@ High-performance CUDA-accelerated Boids (flocking) simulation with an ANSI / ASC
 
 ---
 
+## ⚠️ Disclaimer / Validation Status
+This project is an educational prototype. While it visually demonstrates flocking behavior, the physical / behavioral correctness of the implementation has **not** been formally validated. Expect discrepancies versus canonical Reynolds Boids or academically tuned flock simulations.
+
+Known / potential caveats:
+- Parameter heuristics (radii, weights, maxSpeed/Force) were chosen ad‑hoc for stability, not rigor.
+- Uniform grid neighbor search logic not yet stress-tested for extreme densities or boundary edge cases.
+- No deterministic reproducibility guarantee (thread scheduling + floating point order of operations + RNG seeding simplicity).
+- Separation / alignment / cohesion forces are applied in a simplified manner and may not conserve any physical analog.
+- Large boid counts may expose numerical artifacts (e.g., jitter, clumping) that haven’t been profiled deeply.
+
+If you rely on exact behavioral metrics (e.g., emergent pattern analysis, academic benchmarking), treat this code as a starting point and perform your own validation / instrumentation first.
+
+Contributions improving correctness testing (unit tests, invariant checks, deterministic modes) are very welcome.
+
+---
+
 ## 🚀 Quick Start
 Dependencies: CUDA Toolkit (nvcc), CMake ≥ 3.18, a C++17 compiler (g++/clang++).
 
