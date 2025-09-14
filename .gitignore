@@ -1,0 +1,27 @@
+# Build artifacts
+/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.a
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+
+# VSCode / CLion
+.vscode/
+.idea/
+
+# Generated
+*.ptx
+*.cubin
+
+# Profiling
+*.nsys-rep
+*.nvprof
+
+# Misc
+.DS_Store
